@@ -9,7 +9,7 @@ export const App = () => {
     <Enrutador>
       <Switch>
         <Ruta exact path={["/", ["/:idPagina"]]}>
-          <Home nroPagina={1}/>
+          <Home/>
         </Ruta>
         <Ruta exact path="/interna/:id" component={Interna} />
       </Switch>

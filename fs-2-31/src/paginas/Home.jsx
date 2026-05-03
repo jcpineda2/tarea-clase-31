@@ -1,39 +1,54 @@
 import { useEffect, useState } from 'react'
 
 import { Menu } from "../componentes/Menu"
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, NavLink } from 'react-router-dom'
 import CarritoCabecera from "../componentes/CarritoHeader"
 
+export const Home = () => {
 
-export const Home = ({ nroPagina }) => {
-    
-    const {idPagina} = useParams()
+    const { idPagina } = useParams()
 
     const url = "https://api.jikan.moe/v4/anime?page="
 
     const [animes, setAnimes] = useState([])
 
-    const [pagina, setPagina] = useState(idPagina|| 1)
+    const [pagina, setPagina] = useState(parseInt(idPagina) || 1)
 
     const [carrito, setCarrito] = useState({
         cantidad: 0,
         total: 0
     })
 
-    async function solicitarDatos() {
-        const solicitud = await fetch(`${url}${pagina}`)
-        const datos = await solicitud.json()
-        setAnimes(datos.data)
-    }
+    // async function solicitarDatos() {
+    //     const solicitud = await fetch(`${url}${pagina}`)
+    //     const datos = await solicitud.json()
+    //     setAnimes(datos.data)
+    // }
 
     const handleChange = (e) => {
         setPagina((e.target.value))
     }
 
     useEffect(() => {
-        solicitarDatos();
-    }, [pagina]);
+        if (idPagina) {
+            setPagina(parseInt(idPagina))
+        }
+    }, [idPagina]);
 
+    useEffect(() => {
+        fetch(`${url}${pagina}`).then(
+            r => r.json()
+        ).then(
+            datos => {
+                setAnimes(datos.data || [])
+            }
+        ).catch(
+            error => {
+                console.error("Error al obtener animes:", error)
+                setAnimes([])
+            }
+        )
+    }, [pagina])
     return (
         <>
             <Menu />
@@ -67,8 +82,19 @@ export const Home = ({ nroPagina }) => {
                 {/* <select onChange={handleChange}>
               {[...Array(5)].map((elementos, indice) => <option value={indice + 1}>Pagina {indice + 1}</option>)}
             </select> */}
-                {[...Array(5)].map((_, indice) => <button key={indice} value={indice + 1} onClick={handleChange}>{indice + 1}</button>)}
-
+                {[...Array(10)].map((_, indice) => (
+                    <NavLink
+                        activeClassName="activo"
+                        key={indice}
+                        to={`/${indice + 1}`}
+                        onClick={handleChange}
+                    // style={{
+                    //     backgroundColor: (pagina == indice)  ? "crimson" : "black",
+                    // }}
+                    >
+                        {indice + 1}
+                    </NavLink>
+                ))}
             </footer>
         </>
     )
