@@ -4,6 +4,7 @@ import { Menu } from "../componentes/Menu"
 import { Link, useParams, NavLink } from 'react-router-dom'
 import CarritoCabecera from "../componentes/CarritoHeader"
 import imagen from "./../assets/default-fallback-image.png"
+import Producto from '../componentes/Producto'
 
 export const Home = () => {
 
@@ -17,16 +18,6 @@ export const Home = () => {
 
     const [cargando, setCargando] = useState(true)
 
-    const [carrito, setCarrito] = useState({
-        cantidad: 0,
-        total: 0
-    })
-
-    // async function solicitarDatos() {
-    //     const solicitud = await fetch(`${url}${pagina}`)
-    //     const datos = await solicitud.json()
-    //     setAnimes(datos.data)
-    // }
 
     const handleChange = (e) => {
         setPagina((e.target.value))
@@ -64,20 +55,14 @@ export const Home = () => {
                     {
                         [...Array(10)].map((anime, index) => {
 
-                            return <article key={`${index}`}>
-                                <div className='test'>
-                                    <img src={imagen} alt={"Test"} />
-                                </div>
-                                <h3>{}</h3>
-                                <div>
-                                    <strong>Puntuación:</strong> <span>{0}</span>
-                                    <hr />
-                                    <strong>Duración:</strong> <span>{0}</span>
-                                    <hr />
-                                    <strong>Precio: Gs.</strong><span>{0}</span>
-                                </div>
-                                <button>Comprar</button>
-                            </article>
+                            return <Producto
+                            key={`${index}`} 
+                            mal_id ={""} 
+                            imagen={imagen}
+                            title={"..."}
+                            score={0}
+                            duration={0}
+                            precio={0}/>
                         })
                     }
                 </section >
@@ -105,22 +90,14 @@ export const Home = () => {
                     animes && Array.isArray(animes) && animes.map((anime, index) => {
                         const { mal_id, images, title, score, duration } = anime
 
-                        return <article key={`${mal_id}-${index}`}>
-                            <Link to={`/interna/${mal_id}`} key={`${mal_id}-${index}`}>
-                                <div className='test'>
-                                    <img src={images.webp.image_url} alt={title} />
-                                </div>
-                                <h3>{title}</h3>
-                            </Link>
-                            <div>
-                                <strong>Puntuación:</strong> <span>{score}</span>
-                                <hr />
-                                <strong>Duración:</strong> <span>{duration}</span>
-                                <hr />
-                                <strong>Precio: Gs.</strong><span>{(Math.random(0, 1) * 100000 + 10000).toFixed(2)}</span>
-                            </div>
-                            <button>Comprar</button>
-                        </article>
+                        return <Producto
+                            key={`${mal_id}-${index}`}
+                            mal_id={mal_id}
+                            imagen={images.webp.image_url}
+                            title={title}
+                            score={score}
+                            duration={duration}
+                            precio={(Math.random(0, 1) * 100000 + 10000).toFixed(0)} />
                     })
                 }
             </section >
