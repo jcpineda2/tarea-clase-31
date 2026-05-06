@@ -1,9 +1,13 @@
-export default function CarritoCabecera({cantidad, total}) {
+import { useAlmacenamiento } from "../almacenamiento/useAlmacenamiento.js"
+
+export default function CarritoCabecera() {
+
+    const { total, cantidad, cerarTodo } = useAlmacenamiento()
+
     return (
-        <>
-            <header>
-                <h3>Cantidad de artículos: {cantidad} y precio a pagar: {total}</h3>
-            </header>  
-        </>
+        <header>
+            <h3>Cantidad de artículos: {cantidad} y precio a pagar: {total}</h3>
+            <button onClick={cerarTodo}>Pagar todo</button>
+        </header>
     )
 }

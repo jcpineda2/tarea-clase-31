@@ -1,18 +1,21 @@
 import { Link } from "react-router-dom"
-import { Interna } from "../paginas/Interna"
 import { useState } from "react"
-
+import { useAlmacenamiento } from "../almacenamiento/useAlmacenamiento.js"
 
 export default function Producto({mal_id, index, title, score, duration, precio, imagen}) {
+    
+    const{cambiarCantidad, cambiarTotal, productos} = useAlmacenamiento()
     
     const [enCarrito, setEnCarrito] = useState(false)
 
     const handleClick = (e) => {
-        setEnCarrito((valorPrevio) => !valorPrevio)
+        // setEnCarrito((valorPrevio) => !valorPrevio)
+        cambiarCantidad()
+        cambiarTotal(Number.parseInt(precio), mal_id)
     }
     return (
-        <article key={`${mal_id}-${index}`}>
-            <Link to={`/interna/${mal_id}`} key={`${mal_id}-${index}`}>
+        <article key={`${mal_id}`}>
+            <Link to={`/interna/${mal_id}`} key={`${mal_id}`}>
                 <div className='test'>
                     <img src={imagen} alt={title} />
                 </div>
@@ -25,7 +28,7 @@ export default function Producto({mal_id, index, title, score, duration, precio,
                 <hr />
                 <strong>Precio: Gs.</strong><span>{precio}</span>
             </div>
-            <button disabled={enCarrito} onClick={handleClick}>Comprar</button>
+            <button disabled={productos.includes(mal_id)} onClick={handleClick}>Comprar</button>
         </article>
     )
 }
